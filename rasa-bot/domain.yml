@@ -1,0 +1,9 @@
+intents:
+  - greet
+
+responses:
+  utter_greet:
+    - text: "¡Hola! ¿Cómo estás?"
+
+actions:
+  - action_llm_response

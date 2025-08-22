@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  rasa:
+    build:
+      context: ../rasa-bot
+      dockerfile: ../docker/Dockerfile.rasa
+    ports:
+      - "5005:5005"
+    depends_on:
+      - llm_service
+    command: ["rasa", "run", "--enable-api", "--cors", "*", "--debug"]
+
+  actions:
+    build:
+      context: ../rasa-bot
+      dockerfile: ../docker/Dockerfile.rasa
+    command: ["rasa", "run", "actions"]
+    depends_on:
+      - llm_service
+
+  llm_service:
+    build:
+      context: ../services
+      dockerfile: ../docker/Dockerfile.services
+    ports:
+      - "8000:8000"
+
+  image_service:
+    build:
+      context: ../services
+      dockerfile: ../docker/Dockerfile.services
+    command: ["uvicorn", "image_service:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+
+  audio_service:
+    build:
+      context: ../services
+      dockerfile: ../docker/Dockerfile.services
+    command: ["uvicorn", "audio_service:app", "--host", "0.0.0.0", "--port", "8002"]
+    ports:
+      - "8002:8002"
