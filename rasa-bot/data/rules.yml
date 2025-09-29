@@ -1,6 +1,16 @@
 version: "3.1"
 rules:
-- rule: responder saludo
+- rule: Procesar fallback con LLM
   steps:
-  - intent: greet
-  - action: utter_greet
+    - intent: nlu_fallback
+    - action: action_llm_fallback
+
+- rule: Procesar imagen
+  steps:
+    - intent: send_image
+    - action: action_process_image
+
+- rule: Procesar audio
+  steps:
+    - intent: send_audio
+    - action: action_process_audio

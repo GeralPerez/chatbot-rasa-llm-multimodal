@@ -5,3 +5,27 @@ nlu:
     - hola
     - buenos días
     - qué tal
+
+- intent: goodbye
+  examples: |
+    - adiós
+    - hasta luego
+    - nos vemos
+
+- intent: help
+  examples: |
+    - necesito ayuda
+    - qué puedes hacer
+    - cómo funcionas
+
+- intent: send_image
+  examples: |
+    - aquí tienes una imagen
+    - te envío una foto
+    - analiza esta imagen
+
+- intent: send_audio
+  examples: |
+    - aquí tienes un audio
+    - te mando una grabación
+    - escucha este mensaje

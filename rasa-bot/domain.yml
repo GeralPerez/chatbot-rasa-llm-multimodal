@@ -1,9 +1,26 @@
 intents:
   - greet
+  - goodbye
+  - help
+  - nlu_fallback
+  - send_image
+  - send_audio
 
 responses:
   utter_greet:
     - text: "¡Hola! ¿Cómo estás?"
+  utter_goodbye:
+    - text: "¡Hasta luego!"
+  utter_help:
+    - text: "Soy tu asistente, puedes preguntarme lo que quieras."
+  utter_fallback:
+    - text: "Déjame pensar un momento..."
+  utter_image_received:
+    - text: "He recibido tu imagen, procesándola..."
+  utter_audio_received:
+    - text: "He recibido tu audio, transcribiéndolo..."
 
 actions:
-  - action_llm_response
+  - action_llm_fallback
+  - action_process_image
+  - action_process_audio

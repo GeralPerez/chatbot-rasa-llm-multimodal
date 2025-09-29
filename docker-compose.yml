@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  rasa:
+    image: rasa/rasa:3.6.20-full
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./rasa-bot:/app
+    command: run --enable-api --cors "*" --debug
+    depends_on:
+      - actions
+
+  actions:
+    image: rasa/rasa-sdk:3.6.20
+    volumes:
+      - ./rasa-bot/actions:/app/actions
+    ports:
+      - "5055:5055"
+    command: run --actions actions
+    depends_on:
+      - llm_service
+      - image_service
+      - audio_service
+
+  llm_service:
+    build:
+      context: ./services
+      dockerfile: Dockerfile.llm
+    ports:
+      - "8000:8000"
+
+  image_service:
+    build:
+      context: ./services
+      dockerfile: Dockerfile.vision
+    ports:
+      - "8001:8001"
+
+  audio_service:
+    build:
+      context: ./services
+      dockerfile: Dockerfile.audio
+    ports:
+      - "8002:8002"

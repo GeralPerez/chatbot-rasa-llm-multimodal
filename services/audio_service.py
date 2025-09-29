@@ -1,13 +1,7 @@
-from fastapi import FastAPI, UploadFile
-import whisper
+from fastapi import FastAPI
 
 app = FastAPI()
-model = whisper.load_model("small")
 
 @app.post("/transcribe")
-async def transcribe(file: UploadFile):
-    audio_path = f"temp_{file.filename}"
-    with open(audio_path, "wb") as f:
-        f.write(await file.read())
-    result = model.transcribe(audio_path)
-    return {"text": result["text"]}
+def transcribe_endpoint(data: dict):
+    return {"transcription": "Transcripción de ejemplo."}
